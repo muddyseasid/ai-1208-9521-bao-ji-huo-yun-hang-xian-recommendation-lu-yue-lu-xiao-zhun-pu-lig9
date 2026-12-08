@@ -1,0 +1,59 @@
+{
+  "season_tag": "2026W-CARGO",
+  "propensity_by_slot": {
+    "1": 0.92,
+    "2": 0.76,
+    "3": 0.61,
+    "4": 0.48,
+    "5": 0.37,
+    "6": 0.28,
+    "7": 0.21,
+    "8": 0.16
+  },
+  "propensity_floor": 0.08,
+  "max_ipw_weight": 12.5,
+  "prior_fulfillment_rate": 0.84,
+  "shrinkage_prior_strength": 18.0,
+  "norm_anchors": {
+    "distance_km": {"center": 7800.0, "scale": 2400.0},
+    "payload_kg": {"center": 42000.0, "scale": 18000.0},
+    "ground_dwell_min": {"center": 195.0, "scale": 75.0},
+    "utilization_ratio": {"center": 0.78, "scale": 0.14}
+  },
+  "calibration": {
+    "slope": 1.15,
+    "intercept": -0.08,
+    "temperature": 1.05,
+    "logit_clip": 40.0,
+    "ood_z_threshold": 4.2,
+    "ood_missing_ratio_threshold": 0.5,
+    "ood_confidence_cap": 0.52,
+    "reliability_knots": [
+      [-6.0, 0.015],
+      [-2.0, 0.14],
+      [0.0, 0.5],
+      [2.0, 0.86],
+      [6.0, 0.985]
+    ]
+  },
+  "drift": {
+    "window_seconds": 86400,
+    "bucket_seconds": 14400,
+    "min_bucket_samples": 3,
+    "smoothing_alpha": 1.0,
+    "warn_divergence": 0.08,
+    "alert_divergence": 0.18,
+    "warn_mean_shift_z": 2.2,
+    "alert_mean_shift_z": 3.5
+  },
+  "arbiter": {
+    "min_calibrated_ontime": 0.62,
+    "cold_start_impression_cap": 20,
+    "cold_start_exploration_bonus": 0.11,
+    "max_cold_start_slots": 2,
+    "drift_penalty_warn": 0.06,
+    "drift_penalty_alert": 0.18,
+    "ood_penalty": 0.35,
+    "slate_size": 5
+  }
+}

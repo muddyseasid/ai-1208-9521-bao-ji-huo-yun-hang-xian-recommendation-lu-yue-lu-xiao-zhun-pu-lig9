@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "charter-route-calib"
+version = "0.1.0"
+description = "Cross-border air charter cargo route recommendation fulfillment calibration and exposure debiasing service"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+charter-route-calib = "charter_route_calib.cli:main"
